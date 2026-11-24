@@ -33,7 +33,7 @@
           @if (item.visible) {
             <a
                 mat-menu-item
-                [routerLink]="item.link"
+                [routerLink]="item.disabled ? null : item.link"
                 [queryParams]="item.queryParams"
                 [target]="item.target"
                 (click)="item.click($event)"

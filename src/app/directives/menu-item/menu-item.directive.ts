@@ -21,6 +21,11 @@ export class MenuItemDirective implements OnChanges, OnDestroy {
     this._tooltip = tooltip;
   }
 
+  // Shown instead of the tooltip, and only while the item is disabled
+  @Input('disabledTooltip') public set setDisabledTooltip(tooltip: stringFn | string) {
+    this._disabledTooltip = tooltip;
+  }
+
   @Input() public label;
   @Input() public hidden = false;
   @Input() public show: () => boolean;
@@ -55,6 +60,8 @@ export class MenuItemDirective implements OnChanges, OnDestroy {
   private _isGroup = false;
   private _tooltip: stringFn | string;
   private _tooltipValue: string;
+  private _disabledTooltip: stringFn | string;
+  private _disabledTooltipValue: string;
 
   public get isGroup() {
     return this._isGroup;
@@ -69,15 +76,16 @@ export class MenuItemDirective implements OnChanges, OnDestroy {
   }
 
   public get tooltip(): string {
+    if (this.disabled && this._disabledTooltipValue) {
+      return this._disabledTooltipValue;
+    }
+
     return this._tooltipValue;
   }
 
   public generateTooltip(): void {
-    if(typeof this._tooltip === 'function') {
-      this._tooltipValue = this._tooltip();
-    } else if(typeof this._tooltip === 'string') {
-      this._tooltipValue = this._tooltip;
-    }
+    this._tooltipValue = this._resolveTooltip(this._tooltip);
+    this._disabledTooltipValue = this._resolveTooltip(this._disabledTooltip);
   }
 
   public get groupItemTemplateRef(): TemplateRef<FsGroupMenuItemTemplateDirective> {
@@ -104,6 +112,22 @@ export class MenuItemDirective implements OnChanges, OnDestroy {
   }
 
   public click(event) {
+    if (this.disabled) {
+      return;
+    }
+
     this.click$.next(event);
+  }
+
+  private _resolveTooltip(tooltip: stringFn | string): string {
+    if (typeof tooltip === 'function') {
+      return tooltip();
+    }
+
+    if (typeof tooltip === 'string') {
+      return tooltip;
+    }
+
+    return null;
   }
 }

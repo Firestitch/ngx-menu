@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { FsMenuTriggerDirective } from '../../../../src/app/directives/menu-trigger/fs-menu-trigger.directive';
 import { FsMenuComponent } from '../../../../src/app/components/fs-menu/fs-menu.component';
 import { FsMenuItemDirective } from '../../../../src/app/directives/menu-item/fs-menu-item.directive';
@@ -17,7 +17,22 @@ import { FsGroupMenuItemTemplateDirective } from '../../../../src/app/directives
         FsGroupMenuItemTemplateDirective,
     ],
 })
-export class GroupsMenuComponent {
+export class GroupsMenuComponent implements OnInit {
+
+  public toggledDisabled = false;
+
+  private _cdRef = inject(ChangeDetectorRef);
+  private _destroyRef = inject(DestroyRef);
+
+  // Flips while the menu is open, to show the tooltip follows the disabled state
+  public ngOnInit(): void {
+    const interval = setInterval(() => {
+      this.toggledDisabled = !this.toggledDisabled;
+      this._cdRef.markForCheck();
+    }, 2000);
+
+    this._destroyRef.onDestroy(() => clearInterval(interval));
+  }
 
   public clicked(): void {
     console.log('Item has been clicked');

@@ -20,7 +20,7 @@
       @if (item.link) {
         <a
             (click)="click($event, item)"
-            [routerLink]="item.link"
+            [routerLink]="item.disabled ? null : item.link"
             [queryParams]="item.queryParams"
             [target]="item.target"
             [class]="'mat-menu-item ' + item.cssClass"

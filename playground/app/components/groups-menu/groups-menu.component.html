@@ -17,6 +17,29 @@
       fs-menu-item>
     Disabled Item
   </ng-template>
+  <ng-template
+      (click)="clicked()"
+      [disabled]="toggledDisabled"
+      disabledTooltip="Disabled every other 2 seconds"
+      fs-menu-item>
+    Toggles disabled ({{ toggledDisabled ? 'disabled' : 'enabled' }})
+  </ng-template>
+  <ng-template
+      (click)="clicked()"
+      [disabled]="true"
+      tooltip="Plain tooltip"
+      [disabledTooltip]="disabledTooltip"
+      fs-menu-item>
+    Disabled, both tooltips
+  </ng-template>
+  <ng-template
+      (click)="clicked()"
+      [disabled]="true"
+      [link]="['/api', 'test']"
+      disabledTooltip="This link is disabled"
+      fs-menu-item>
+    Disabled link
+  </ng-template>
   <fs-menu-group>
     <ng-template fs-group-menu-item-template>
       Group 1
@@ -34,6 +57,13 @@
   <fs-menu-group label="Group 2">
     <ng-template (click)="clicked()" fs-menu-item>
       Sub Item 3
+    </ng-template>
+    <ng-template
+        (click)="clicked()"
+        [disabled]="true"
+        disabledTooltip="This group item is disabled"
+        fs-menu-item>
+      Disabled Sub Item
     </ng-template>
     <ng-template (click)="clicked()" fs-menu-item [hidden]="true">
       Sub Item 4

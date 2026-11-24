@@ -147,10 +147,16 @@ export class FsMenuComponent implements OnInit, AfterViewInit, OnDestroy {
         takeUntil(this._destroy$),
       )
       .subscribe((result) => {
-        // Set mobile/desktop flag
-        this.mobile = result.breakpoints[FsMenuComponent.MobileBreakpoint];
+        const mobile = result.breakpoints[FsMenuComponent.MobileBreakpoint];
+        // The observer also reports once on subscribe, when nothing has changed. Acting on
+        // that report re-opened a menu whose item had just closed it, on top of whatever the
+        // item opened. Only a real desktop <-> mobile switch moves an open menu.
+        const modeChanged = mobile !== this.mobile;
 
-        if (this.menuOpened) {
+        // Set mobile/desktop flag
+        this.mobile = mobile;
+
+        if (this.menuOpened && modeChanged) {
           // Flag that menus was closed not by user
           this.resolutionChanged = true;
 
