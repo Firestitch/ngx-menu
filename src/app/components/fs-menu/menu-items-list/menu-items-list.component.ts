@@ -92,6 +92,16 @@ export class MenuItemsListComponent implements OnChanges, AfterViewInit, OnDestr
   }
 
 
+  // The mat-menu closes on any click inside it. An entry set to stay open ([dismissAfterClick]
+  // false), such as a tick in a list of checkboxes, keeps its click from reaching the menu.
+  public itemClick(item: FsMenuItemDirective, event: MouseEvent): void {
+    item.click(event);
+
+    if (!item.dismissAfterClick) {
+      event.stopPropagation();
+    }
+  }
+
   public fileSelected(item, event): void {
     item.select.emit(event);
     this.clicked.emit();

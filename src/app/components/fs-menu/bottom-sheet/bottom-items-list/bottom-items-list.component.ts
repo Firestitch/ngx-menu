@@ -73,6 +73,14 @@ export class BottomItemsListComponent implements OnInit, OnChanges {
 
     event.preventDefault();
 
+    // An entry that keeps the sheet open, such as a tick in a list of checkboxes, answers at once:
+    // waiting for the sheet to close would hold every tick back until then
+    if (!item?.dismissAfterClick) {
+      item?.click?.(event);
+
+      return;
+    }
+
     const subscription = this._bottomSheetRef.afterDismissed()
       .pipe(
         take(1),
@@ -85,9 +93,7 @@ export class BottomItemsListComponent implements OnInit, OnChanges {
         subscription.unsubscribe();
       });
 
-    if (item?.dismissAfterClick) {
-      this._bottomSheetRef.dismiss();
-    }
+    this._bottomSheetRef.dismiss();
   }
 
   /**

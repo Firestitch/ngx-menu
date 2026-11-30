@@ -36,7 +36,7 @@
                 [routerLink]="item.disabled ? null : item.link"
                 [queryParams]="item.queryParams"
                 [target]="item.target"
-                (click)="item.click($event)"
+                (click)="itemClick(item, $event)"
                 [class]="item.cssClass"
                 [disabled]="item.disabled"
                 [ngClass]="item.ngClass"
@@ -78,7 +78,7 @@
             <button
                 type="button"
                 mat-menu-item
-                (click)="item.click($event)"
+                (click)="itemClick(item, $event)"
                 [class]="item.cssClass"
                 [ngClass]="item.ngClass"
                 [disabled]="item.disabled"
