@@ -47,7 +47,6 @@
           <ng-template
               #fileTmp
               let-item>
-            ---
             <fs-file
                 (select)="item.select.emit($event)"
                 [multiple]="item.multiple"
@@ -56,7 +55,7 @@
                 [minHeight]="item.minHeight"
                 [imageWidth]="item.imageWidth"
                 [imageHeight]="item.imageHeight"
-                (error)="item.error($event)">
+                (error)="item.error.emit($event)">
               <ng-template [ngTemplateOutlet]="item.templateRef"></ng-template>
             </fs-file>
           </ng-template>

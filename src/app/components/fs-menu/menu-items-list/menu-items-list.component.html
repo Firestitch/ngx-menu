@@ -59,12 +59,20 @@
                 [ngClass]="item.ngClass"
                 [disabled]="item.disabled"
                 [id]="item.cssId">
+              <!-- The same file inputs as the bottom sheet, so the file picker offers only the
+                   types the entry accepts -->
               <fs-file
                 #file
                 (click)="$event.stopPropagation()"
                 (select)="fileSelected(item, $event)"
                 (cancel)="clicked.emit()"
-                [multiple]="$any(item).multiple">
+                (error)="$any(item).error.emit($event)"
+                [multiple]="$any(item).multiple"
+                [accept]="$any(item).accept || ''"
+                [minWidth]="$any(item).minWidth"
+                [minHeight]="$any(item).minHeight"
+                [imageWidth]="$any(item).imageWidth"
+                [imageHeight]="$any(item).imageHeight">
               </fs-file>
               <ng-template [ngTemplateOutlet]="item.templateRef"></ng-template>
             </button>
