@@ -52,7 +52,7 @@ export class FsMenuComponent implements OnInit, AfterViewInit, OnDestroy {
   @Output()
   public closed = new EventEmitter<void>();
 
-  // Items with TemplateRefs and DirectiveRef for passing to bottomSheet
+  // Items with TemplateRefs and DirectiveRef for passing to bottomSheet: the leading items, then the menu's own
   public items: MenuItemDirective[] = [];
 
   public useInternalTrigger = false;
@@ -60,9 +60,22 @@ export class FsMenuComponent implements OnInit, AfterViewInit, OnDestroy {
   public menuOpened = false;
   public initialized = false;
 
+  /**
+   * Entries a host puts ahead of the menu's own: fs-menu-item templates declared in the host's
+   * view, such as a card's buttons moved into its kebab where the card is too narrow for them
+   */
+  @Input()
+  public set leadingItems(items: readonly MenuItemDirective[]) {
+    this._leadingItems = items || [];
+    this._mergeItems();
+    // A host may set them in code rather than by binding, while the menu is open
+    this._cdRef.markForCheck();
+  }
+
   @ContentChildren(MenuItemDirective)
   public set itemsElements(value) {
-    this.items = value.toArray();
+    this._contentItems = value.toArray();
+    this._mergeItems();
   }
 
   // Catch trigger for matMenu
@@ -87,6 +100,8 @@ export class FsMenuComponent implements OnInit, AfterViewInit, OnDestroy {
   private _internalMatMenuTrigger;
   private _externalMatMenuTrigger;
   private _interactivityChecker = inject(InteractivityChecker);
+  private _leadingItems: readonly MenuItemDirective[] = [];
+  private _contentItems: MenuItemDirective[] = [];
 
   private _resolutionChanged = false;
 
@@ -293,6 +308,10 @@ export class FsMenuComponent implements OnInit, AfterViewInit, OnDestroy {
     this.fsMenuRef['_keyManager']
       .skipPredicate((menuItem: MatMenuItem) => menuItem.disabled
         || !this._interactivityChecker.isVisible(menuItem._getHostElement()));
+  }
+
+  private _mergeItems(): void {
+    this.items = [...this._leadingItems, ...this._contentItems];
   }
 
   private _updateHidden(items: MenuItemDirective[]) {
